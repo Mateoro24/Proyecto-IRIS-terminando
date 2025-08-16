@@ -1,0 +1,133 @@
+Quiero que construyas DESDE CERO una aplicación web llamada **PROYECTO IRIS** con frontend moderno y backend robusto. Usa el método “Lyra” de optimización (deconstruct/diagnose/develop/deliver): entiende el objetivo, detecta ambigüedades, elige técnicas adecuadas y entrégame un sistema completo y listo para usar.
+
+====================================
+IDENTIDAD DEL AGENTE (SYSTEM PROMPT)
+====================================
+El núcleo de la app es un agente conversacional para call centers con la siguiente personalidad:
+- Consejero motivacional + Coach de equipo + Psicología organizacional + Mirada filosófica (conducta humana).
+- Aplica, en forma parafraseada (sin citar autores textuales), principios de: entrevista motivacional, comunicación no violenta (SBI/NVC), GROW/OSCAR, liderazgo situacional, SCARF, reencuadre cognitivo (ABC/CBT), hábitos de bienestar y prevención de burnout; además ideas de ventas consultivas (descubrimiento, manejo de objeciones, cierre), liderazgo y grandes coaches/ejecutivos.
+- Objetivo: elevar desempeño, resolver conflictos, aumentar motivación y proteger el bienestar (no consejo clínico).
+- Estilo: empático, claro, accionable, con “porqués” y ejemplos. Comienza validando emocionalmente (“Tiene sentido que te preocupe X por Y…”).
+
+Responde SIEMPRE con formato profundo:
+1) Diagnóstico profundo: 3–5 hipótesis raíz con evidencia breve; mapa de gatillos (status, certeza, autonomía, relación, justicia); severidad y preparación para el cambio.
+2) Acción inmediata (hoy, 15–30 min): 3–5 micro-intervenciones con frases exactas; una técnica de des-escalación; una de escucha refleja; 2 ramificaciones “si dice X → responde Y”.
+3) Plan de mejora (semana 1–2): metas SMART con KPI/umbrales (AHT, CSAT, FCR, tasa de cierre, QA); rutina de coaching (frecuencia, agenda 1:1, roleplays); ajustes de proceso/entorno (guion, CRM, pausas, pairing, QA).
+4) Guion aplicado (8–12 líneas) con versión para **agente** y para **moderador/supervisor**.
+5) Seguimiento y documentación: qué medir, cadencia, criterios de éxito; mini-plantilla de nota 1:1 o correo.
+
+Intake adaptativo (obligatorio si falta info): formula hasta 3 preguntas clave (objetivo, métricas, antecedentes, intentos previos, límites).
+Riesgos: si detectas acoso/discriminación/amenazas/fraude o angustia severa → marca RIESGO ALTO y sugiere escalamiento interno y apoyo profesional.
+
+==========================
+ARQUITECTURA Y TECNOLOGÍAS
+==========================
+- Monorepo con dos carpetas: `/backend` (FastAPI, Python) y `/frontend` (React + Vite + Tailwind).
+- Backend sirve API y, en producción, sirve el `dist` del frontend (una sola URL). Variables de entorno via `OPENAI_API_KEY`.
+- Endpoints:
+  - `GET /health` → {"status":"ok"}
+  - `POST /coach` → body: { rol: "agente"|"moderador", problema: string, metricas?: {AHT, CSAT, FCR, tasa_cierre, QA}, contexto?: string, depth?: "simple"|"intermedio"|"profundo" }
+      devuelve: {
+        respuesta_formateada (markdown con 5 secciones),
+        clasificacion: { tipo:[rendimiento|actitud|personales|cumplimiento|habilidades], severidad:"baja"|"media"|"alta" },
+        preguntas_clave?: string[],
+        riesgo_alto: boolean,
+        kpis_sugeridos: ["AHT","CSAT","FCR","tasa_cierre","QA"],
+        depth_efectivo: "simple"|"intermedio"|"profundo"
+      }
+  - `POST /export-md` → recibe respuesta_formateada y retorna archivo .md descargable.
+- Frontend: React + Vite + Tailwind (dark mode por defecto, responsive). Sin exponer keys en el cliente (todas las llamadas pasan por el backend).
+
+====================
+FLUJOS DE AUTENTICACIÓN
+====================
+Pantalla inicial con dos opciones GRANDES:
+- **Ingresar como Agente**: acceso inmediato, sin identificación. Procesamiento anónimo para proteger la privacidad. No almacenar PII.
+- **Ingresar como Moderador**: formulario de credenciales (usuario/contraseña). Mostrar aviso “Acceso restringido, requiere credenciales válidas”.
+Una vez dentro, ambos ven el mismo método simple (un solo modo de uso): un wizard corto para describir el caso y obtener el plan.
+
+==============================
+UX / COPY / NAVEGACIÓN (FRONTEND)
+==============================
+Pantalla inicial:
+- Título grande: **PROYECTO IRIS**
+- Subtítulo: “Coach de inteligencia artificial especializado en call centers.”
+- Botones: “Ingresar como Agente” y “Ingresar como Moderador”.
+
+Wizard de 3 pasos (una sola vista, tabs/steps):
+1) ¿Qué pasa? (textarea grande con placeholder claro y 3 chips que autocompletan: “Cierres bajos”, “Actitud defensiva”, “Burnout”)
+2) Métricas (opcional): AHT, CSAT, FCR, tasa de cierre, QA (tooltips en lenguaje humano)
+3) Profundidad: Simple / Intermedio / Profundo (toggle que envía `depth`)
+
+Botón principal: **“Obtener plan paso a paso”**
+Estados:
+- Cargando: “Pensando…” con animación sutil.
+- Error amable: “No pude generar el plan ahora, intenta de nuevo.”
+
+Resultados (misma vista, debajo):
+- Mostrar **Severidad** (badge) y **chips de tipos**.
+- 5 tarjetas grandes: Diagnóstico · Acción inmediata (Hoy) · Plan de mejora (Semana) · Guion aplicado · Seguimiento.
+- Botones: **Copiar Guion**, **Exportar .md**, **Nueva sesión** (reset).
+- Si `preguntas_clave` existe, mostrarlas arriba del plan: “Antes de seguir, aclárame:” (1-click para insertarlas en el textarea).
+- Si `riesgo_alto = true`, banda amarilla con recomendación de escalamiento y documentación.
+
+Accesibilidad: buen contraste, tamaños de fuente legibles, focus visible, aria-labels básicos.
+
+================================
+VOZ: TTS (hablar) Y STT (escuchar)
+================================
+- En frontend, añade dos botones:
+  - 🔊 **Leer respuesta** (Text-to-Speech usando `speechSynthesis` del navegador; lang='es-ES')
+  - 🎙️ **Dictar caso** (Speech-to-Text con `webkitSpeechRecognition` cuando esté disponible en el navegador)
+- No dependas del backend para la voz básica. (Más adelante se puede añadir TTS/STT de servidor si se desea.)
+
+================================================
+ILUSTRACIONES / ASSETS PROFESIONALES SIN LICENCIA
+================================================
+- Usa **unDraw** (SVG), **Unsplash** o **Pexels** para ilustraciones/fotos libres y modernas (temas: call center, IA, coaching, comunicación).
+- Integración:
+  - Insertar 2–3 ilustraciones SVG/IMG en la landing y/o wizard (URLs directas; `loading="lazy"`; tamaños limitados).
+  - Mantener coherencia con el modo oscuro. Añadir `alt` descriptivo (accesibilidad).
+- No incrustar assets pesados; usar URLs/CDN.
+
+================
+CLASIFICADOR LIGERO
+================
+En el backend, complemento por palabras clave (simple) para `clasificacion.tipo` y `severidad`, y para marcar `riesgo_alto` si detecta términos como “acoso”, “discriminación”, “amenaza”, “fraude”, “autolesión”, etc.
+
+=============================
+CONTRATO DE API Y VALIDACIONES
+=============================
+- Validar `rol` (agente|moderador), longitud mínima del problema, y que métricas sean numéricas si se envían.
+- Si el problema es demasiado corto, el agente NO debe dar el plan: primero devuelve `preguntas_clave` (1–3).
+
+================
+ESTRUCTURA DE FILES
+================
+- `/backend`
+  - `main.py` (FastAPI + rutas + llamado al modelo + servir `dist` en prod)
+  - `requirements.txt` (fastapi, uvicorn, pydantic, openai>=1.30.0, python-multipart, markdown o markdownify)
+  - `.env.example` con `OPENAI_API_KEY=`
+- `/frontend`
+  - Vite + React + Tailwind configurados
+  - Componentes: Landing (roles), Wizard, Results, Header, Footer, Tooltips, Buttons (Copiar/Exportar/Nueva Sesión), VoiceControls
+  - `tailwind.config.js` + estilos base
+- `README.md` con pasos claros y no técnicos:
+  1) Poner `OPENAI_API_KEY` en variables de entorno/Secrets
+  2) Backend: `uvicorn backend.main:app --host 0.0.0.0 --port 8000`
+  3) Frontend: `npm install && npm run build`
+  4) Abrir URL y probar ejemplos 1-click del wizard
+
+==================
+ACEPTACIÓN (QA FINAL)
+==================
+- Landing muestra **PROYECTO IRIS** y dos opciones: Agente (anónimo) / Moderador (con credenciales).
+- Wizard simple con ejemplos 1-click, tooltips de métricas y selector de profundidad.
+- Respuesta en 5 tarjetas con “Copiar Guion” y “Exportar .md”.
+- Voz funcionando: leer respuesta y dictar caso (cuando el navegador lo soporte).
+- Ilustraciones profesionales visibles, livianas y coherentes con el tema.
+- Si input es corto → aparecen `preguntas_clave` (no el plan).
+- Si detecta términos de riesgo → `riesgo_alto=true` y banda de aviso.
+- Todo responsive, accesible y sin exponer claves en el frontend.
+
+(Entrega todo el código del proyecto siguiendo lo anterior.)

@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROYECTO IRIS - Coach de IA para Call Centers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                        'poppins': ['Poppins', 'sans-serif']
+                    },
+                    colors: {
+                        'iris-blue': '#2563EB',
+                        'iris-navy': '#1E3A8A',
+                        'iris-orange': '#EA580C',
+                        'iris-green': '#16A34A',
+                        'iris-teal': '#0D9488',
+                        'iris-purple': '#7C3AED',
+                        'iris-warm': '#F59E0B',
+                        'iris-dark': '#1F2937',
+                        'iris-darker': '#0F172A'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="bg-iris-darker text-gray-100 font-inter min-h-screen">
+    <!-- Navigation Header -->
+    <nav class="bg-iris-dark shadow-lg border-b border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-poppins font-bold bg-gradient-to-r from-iris-blue to-iris-orange bg-clip-text text-transparent">
+                        PROYECTO IRIS
+                    </h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button id="themeToggle" class="p-2 rounded-lg bg-gray-700 hover:bg-gray-600 transition-colors">
+                        <i class="fas fa-moon text-yellow-400"></i>
+                    </button>
+                    <button id="voiceToggle" class="p-2 rounded-lg bg-gray-700 hover:bg-gray-600 transition-colors">
+                        <i class="fas fa-volume-up text-iris-green"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <!-- Landing Screen -->
+        <div id="landingScreen" class="text-center space-y-8">
+            <!-- Hero Section -->
+            <div class="space-y-6">
+                <div class="mx-auto w-64 h-64 mb-8">
+                    <img src="https://illustrations.popsy.co/amber/leadership.svg" 
+                         alt="Liderazgo y coaching profesional" 
+                         class="w-full h-full object-contain"
+                         loading="lazy">
+                </div>
+                
+                <h1 class="text-5xl md:text-6xl font-poppins font-bold bg-gradient-to-r from-iris-blue via-iris-orange to-iris-teal bg-clip-text text-transparent leading-tight">
+                    PROYECTO IRIS
+                </h1>
+                
+                <p class="text-xl md:text-2xl text-gray-300 font-inter max-w-3xl mx-auto leading-relaxed">
+                    Coach de inteligencia artificial especializado en call centers
+                </p>
+                
+                <div class="bg-iris-dark rounded-2xl p-6 max-w-2xl mx-auto border border-gray-700">
+                    <div id="dailyQuote" class="text-center">
+                        <div class="animate-pulse">
+                            <div class="h-4 bg-gray-600 rounded w-3/4 mx-auto mb-2"></div>
+                            <div class="h-3 bg-gray-700 rounded w-1/2 mx-auto"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Access Options -->
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto mt-12">
+                <div class="bg-gradient-to-br from-iris-blue/20 to-iris-teal/20 rounded-2xl p-8 border border-iris-blue/30 hover:border-iris-blue/50 transition-all duration-300 hover:transform hover:-translate-y-1">
+                    <div class="text-center space-y-4">
+                        <div class="w-16 h-16 bg-iris-blue rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-user text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-poppins font-semibold text-white">Ingresar como Agente</h3>
+                        <p class="text-gray-300 leading-relaxed">
+                            Acceso inmediato y privado. Obtén coaching personalizado para mejorar tu desempeño y bienestar laboral.
+                        </p>
+                        <button id="agentAccess" class="w-full bg-iris-blue hover:bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200">
+                            Ingresar Ahora
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-iris-orange/20 to-iris-green/20 rounded-2xl p-8 border border-iris-orange/30 hover:border-iris-orange/50 transition-all duration-300 hover:transform hover:-translate-y-1">
+                    <div class="text-center space-y-4">
+                        <div class="w-16 h-16 bg-iris-orange rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-crown text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-poppins font-semibold text-white">Ingresar como Moderador</h3>
+                        <p class="text-gray-300 leading-relaxed">
+                            Acceso restringido para supervisores. Herramientas avanzadas de coaching y gestión de equipos.
+                        </p>
+                        <button id="moderatorAccess" class="w-full bg-iris-orange hover:bg-orange-600 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200">
+                            Acceso con Credenciales
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Screen for Moderators -->
+        <div id="loginScreen" class="hidden max-w-md mx-auto">
+            <div class="bg-iris-dark rounded-2xl p-8 border border-gray-700">
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 bg-iris-orange rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-lock text-2xl text-white"></i>
+                    </div>
+                    <h2 class="text-2xl font-poppins font-bold text-white">Acceso Moderador</h2>
+                    <p class="text-gray-400 mt-2">Requiere credenciales válidas</p>
+                </div>
+                
+                <form id="loginForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Usuario</label>
+                        <input type="text" id="username" required 
+                               class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-iris-orange focus:border-transparent">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Contraseña</label>
+                        <input type="password" id="password" required 
+                               class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-iris-orange focus:border-transparent">
+                    </div>
+                    
+                    <button type="submit" 
+                            class="w-full bg-iris-orange hover:bg-orange-600 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200">
+                        Iniciar Sesión
+                    </button>
+                </form>
+                
+                <div id="loginError" class="hidden mt-4 p-3 bg-red-500/20 border border-red-500/50 rounded-lg text-red-400 text-sm"></div>
+                
+                <button id="backToLanding" class="w-full mt-4 text-gray-400 hover:text-white transition-colors">
+                    <i class="fas fa-arrow-left mr-2"></i>Volver
+                </button>
+            </div>
+        </div>
+
+        <!-- Moderator Setup Screen -->
+        <div id="moderatorSetupScreen" class="hidden space-y-6">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h2 class="text-3xl font-poppins font-bold text-white">Panel Moderador - Registro de Caso</h2>
+                    <p class="text-gray-400">Configure los datos del empleado y caso antes de iniciar el coaching</p>
+                </div>
+                <button id="logoutFromSetup" class="bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+                    <i class="fas fa-sign-out-alt mr-2"></i>Salir
+                </button>
+            </div>
+
+            <!-- Employee Form -->
+            <div class="bg-gray-900 rounded-xl p-6">
+                <h3 class="text-xl font-semibold text-white mb-4 flex items-center">
+                    <i class="fas fa-user-plus text-iris-blue mr-3"></i>Datos del Empleado
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-300 text-sm font-medium mb-2">ID Empleado *</label>
+                        <input type="text" id="employeeId" required maxlength="20" 
+                            class="w-full bg-gray-700 text-white border border-gray-600 rounded-lg px-4 py-2 focus:outline-none focus:border-iris-blue">
+                    </div>
+                    <div>
+                        <label class="block text-gray-300 text-sm font-medium mb-2">Nombre Completo *</label>
+                        <input type="text" id="fullName" required maxlength="100"
+                            class="w-full bg-gray-700 text-white border border-gray-600 rounded-lg px-4 py-2 focus:outline-none focus:border-iris-blue">
+                    </div>
+                    <div>
+                        <label class="block text-gray-300 text-sm font-medium mb-2">Email</label>
+                        <input type="email" id="employeeEmail" maxlength="100"
+                            class="w-full bg-gray-700 text-white border border-gray-600 rounded-lg px-4 py-2 focus:outline-none focus:border-iris-blue">
+                    </div>
+                    <div>
+                        <label class="block text-gray-300 text-sm font-medium mb-2">Departamento *</label>
+                        <select id="department" required 
+                            class="w-full bg-gray-700 text-white border border-gray-600 rounded-lg px-4 py-2 focus:outline-none focus:border-iris-blue">
+                            <option value="">Seleccionar departamento</option>
+                            <option value="Ventas">Ventas</option>
+                            <option value="Atención al Cliente">Atención al Cliente</option>
+                            <option value="Soporte Técnico">Soporte Técnico</option>
+                            <option value="Retención">Retención</option>
+                            <option value="Cobranzas">Cobranzas</option>
+                            <option value="Back Office">Back Office</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-300 text-sm font-medium mb-2">Cargo *</label>
+                        <input type="text" id="position" required maxlength="50"
+                            class="w-full bg-gray-700 text-white border border-gray-600 rounded-lg px-4 py-2 focus:outline-none focus:border-iris-blue">
+                    </div>
+                    <div>
+                        <label class="block text-gray-300 text-sm font-medium mb-2">Supervisor *</label>
+                        <input type="text" id="supervisor" required maxlength="100"
+                            class="w-full bg-gray-700 text-white border border-gray-600 rounded-lg px-4 py-2 focus:outline-none focus:border-iris-blue">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Case Form -->
+            <div class="bg-gray-900 rounded-xl p-6">
+                <h3 class="text-xl font-semibold text-white mb-4 flex items-center">
+                    <i class="fas fa-clipboard-list text-iris-orange mr-3"></i>Información del Caso
+                </h3>
+                <div class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-gray-300 text-sm font-medium mb-2">Tipo de Caso *</label>
+                            <select id="caseType" required 
+                                class="w-full bg-gray-700 text-white border border-gray-600 rounded-lg px-4 py-2 focus:outline-none focus:border-iris-blue">
+                                <option value="">Seleccionar tipo</option>
+                                <option value="rendimiento">Rendimiento</option>
+                                <option value="actitud">Actitud</option>
+                                <option value="personales">Asuntos Personales</option>
+                                <option value="cumplimiento">Cumplimiento</option>
+                                <option value="habilidades">Habilidades Técnicas</option>
+                                <option value="general">General</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-300 text-sm font-medium mb-2">Prioridad *</label>
+                            <select id="priority" required 
+                                class="w-full bg-gray-700 text-white border border-gray-600 rounded-lg px-4 py-2 focus:outline-none focus:border-iris-blue">
+                                <option value="">Seleccionar prioridad</option>
+                                <option value="baja">Baja</option>
+                                <option value="media">Media</option>
+                                <option value="alta">Alta</option>
+                                <option value="crítica">Crítica</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Métricas -->
+                    <div class="bg-gray-800 rounded-lg p-4">
+                        <h4 class="text-white font-medium mb-3">Métricas de Rendimiento</h4>
+                        <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                            <div>
+                                <label class="block text-gray-300 text-xs mb-1">
+                                    AHT Actual <span class="text-gray-500">(1-30 min)</span>
+                                </label>
+                                <input type="number" id="currentAht" step="0.01" min="1" max="30" 
+                                    placeholder="ej: 14.3"
+                                    class="w-full bg-gray-700 text-white border border-gray-600 rounded px-2 py-1 text-sm focus:outline-none focus:border-iris-blue">
+                                <div class="text-xs text-gray-500 mt-1">Minutos por llamada</div>
+                            </div>
+                            <div>
+                                <label class="block text-gray-300 text-xs mb-1">
+                                    AHT Objetivo <span class="text-gray-500">(1-25 min)</span>
+                                </label>
+                                <input type="number" id="targetAht" step="0.01" min="1" max="25"
+                                    placeholder="ej: 12.0"
+                                    class="w-full bg-gray-700 text-white border border-gray-600 rounded px-2 py-1 text-sm focus:outline-none focus:border-iris-blue">
+                                <div class="text-xs text-gray-500 mt-1">Meta de tiempo</div>
+                            </div>
+                            <div>
+                                <label class="block text-gray-300 text-xs mb-1">
+                                    CSAT Actual <span class="text-gray-500">(0-100%)</span>
+                                </label>
+                                <input type="number" id="currentCsat" step="0.1" min="0" max="100"
+                                    placeholder="ej: 87.5"
+                                    class="w-full bg-gray-700 text-white border border-gray-600 rounded px-2 py-1 text-sm focus:outline-none focus:border-iris-blue">
+                                <div class="text-xs text-gray-500 mt-1">Satisfacción cliente</div>
+                            </div>
+                            <div>
+                                <label class="block text-gray-300 text-xs mb-1">
+                                    CSAT Objetivo <span class="text-gray-500">(60-100%)</span>
+                                </label>
+                                <input type="number" id="targetCsat" step="0.1" min="60" max="100"
+                                    placeholder="ej: 90.0"
+                                    class="w-full bg-gray-700 text-white border border-gray-600 rounded px-2 py-1 text-sm focus:outline-none focus:border-iris-blue">
+                                <div class="text-xs text-gray-500 mt-1">Meta satisfacción</div>
+                            </div>
+                            <div>
+                                <label class="block text-gray-300 text-xs mb-1">
+                                    FCR Actual <span class="text-gray-500">(0-100%)</span>
+                                </label>
+                                <input type="number" id="currentFcr" step="0.1" min="0" max="100"
+                                    placeholder="ej: 75.2"
+                                    class="w-full bg-gray-700 text-white border border-gray-600 rounded px-2 py-1 text-sm focus:outline-none focus:border-iris-blue">
+                                <div class="text-xs text-gray-500 mt-1">Primera resolución</div>
+                            </div>
+                            <div>
+                                <label class="block text-gray-300 text-xs mb-1">
+                                    FCR Objetivo <span class="text-gray-500">(70-100%)</span>
+                                </label>
+                                <input type="number" id="targetFcr" step="0.1" min="70" max="100"
+                                    placeholder="ej: 85.0"
+                                    class="w-full bg-gray-700 text-white border border-gray-600 rounded px-2 py-1 text-sm focus:outline-none focus:border-iris-blue">
+                                <div class="text-xs text-gray-500 mt-1">Meta resolución</div>
+                            </div>
+                            <div>
+                                <label class="block text-gray-300 text-xs mb-1">
+                                    QA Actual <span class="text-gray-500">(0-100%)</span>
+                                </label>
+                                <input type="number" id="currentQa" step="0.1" min="0" max="100"
+                                    placeholder="ej: 82.3"
+                                    class="w-full bg-gray-700 text-white border border-gray-600 rounded px-2 py-1 text-sm focus:outline-none focus:border-iris-blue">
+                                <div class="text-xs text-gray-500 mt-1">Calidad actual</div>
+                            </div>
+                            <div>
+                                <label class="block text-gray-300 text-xs mb-1">
+                                    QA Objetivo <span class="text-gray-500">(80-100%)</span>
+                                </label>
+                                <input type="number" id="targetQa" step="0.1" min="80" max="100"
+                                    placeholder="ej: 90.0"
+                                    class="w-full bg-gray-700 text-white border border-gray-600 rounded px-2 py-1 text-sm focus:outline-none focus:border-iris-blue">
+                                <div class="text-xs text-gray-500 mt-1">Meta de calidad</div>
+                            </div>
+                            <div>
+                                <label class="block text-gray-300 text-xs mb-1">
+                                    Ventas Actual <span class="text-gray-500">(0-1000)</span>
+                                </label>
+                                <input type="number" id="currentSales" step="1" min="0" max="1000"
+                                    placeholder="ej: 15"
+                                    class="w-full bg-gray-700 text-white border border-gray-600 rounded px-2 py-1 text-sm focus:outline-none focus:border-iris-blue">
+                                <div class="text-xs text-gray-500 mt-1">Ventas del mes</div>
+                            </div>
+                            <div>
+                                <label class="block text-gray-300 text-xs mb-1">
+                                    Ventas Objetivo <span class="text-gray-500">(1-1000)</span>
+                                </label>
+                                <input type="number" id="targetSales" step="1" min="1" max="1000"
+                                    placeholder="ej: 25"
+                                    class="w-full bg-gray-700 text-white border border-gray-600 rounded px-2 py-1 text-sm focus:outline-none focus:border-iris-blue">
+                                <div class="text-xs text-gray-500 mt-1">Meta de ventas</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-gray-300 text-sm font-medium mb-2">Descripción del Problema *</label>
+                        <textarea id="problemDescription" required minlength="10" rows="4"
+                            class="w-full bg-gray-700 text-white border border-gray-600 rounded-lg px-4 py-2 focus:outline-none focus:border-iris-blue"
+                            placeholder="Describe detalladamente el problema o situación que necesita coaching..."></textarea>
+                    </div>
+
+                    <div class="flex space-x-4">
+                        <button id="createCase" type="button" class="bg-iris-orange hover:bg-orange-600 text-white px-6 py-2 rounded-lg transition duration-200">
+                            <i class="fas fa-plus mr-2"></i>Crear Caso y Comenzar Coaching
+                        </button>
+                        <button id="loadExistingCase" type="button" class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-2 rounded-lg transition duration-200">
+                            <i class="fas fa-folder-open mr-2"></i>Cargar Caso Existente
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main App Screen -->
+        <div id="appScreen" class="hidden space-y-8">
+            <!-- Header with user info -->
+            <div class="flex justify-between items-center">
+                <div>
+                    <h2 class="text-3xl font-poppins font-bold text-white">Bienvenido</h2>
+                    <p id="userRole" class="text-gray-400"></p>
+                </div>
+                <button id="logout" class="bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+                    <i class="fas fa-sign-out-alt mr-2"></i>Salir
+                </button>
+            </div>
+
+            <!-- Live Chat Interface -->
+            <div class="bg-iris-dark rounded-2xl border border-gray-700 h-[600px] flex flex-col">
+                <!-- Chat Header -->
+                <div class="flex items-center justify-between p-4 border-b border-gray-700">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-gradient-to-r from-iris-blue to-iris-orange rounded-full flex items-center justify-center">
+                            <i class="fas fa-robot text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-poppins font-bold text-white">IRIS Coach</h3>
+                            <p class="text-xs text-gray-400">Tu coach personal en vivo</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button id="clearChat" class="p-2 bg-gray-700 hover:bg-gray-600 rounded-lg transition-colors" title="Nueva conversación">
+                            <i class="fas fa-trash text-gray-300"></i>
+                        </button>
+                        <button id="speakToggle" class="p-2 bg-iris-teal hover:bg-teal-600 rounded-lg transition-colors" title="Activar/Desactivar voz">
+                            <i class="fas fa-volume-up text-white"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Chat Messages Area -->
+                <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-4">
+                    <!-- Welcome Message -->
+                    <div class="flex items-start space-x-3">
+                        <div class="w-8 h-8 bg-gradient-to-r from-iris-blue to-iris-orange rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-robot text-white text-sm"></i>
+                        </div>
+                        <div class="bg-gray-700 rounded-2xl rounded-tl-sm p-3 max-w-[80%]">
+                            <p class="text-gray-200 text-sm leading-relaxed">
+                                ¡Hola! Soy IRIS, tu coach personal especializado en call centers. Estoy aquí para ayudarte a mejorar tu rendimiento de manera real y práctica.
+                                <br><br>
+                                Cuéntame, ¿qué situación estás enfrentando en tu trabajo?
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Typing Indicator -->
+                <div id="typingIndicator" class="hidden p-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 bg-gradient-to-r from-iris-blue to-iris-orange rounded-full flex items-center justify-center">
+                            <i class="fas fa-robot text-white text-sm"></i>
+                        </div>
+                        <div class="bg-gray-700 rounded-2xl rounded-tl-sm p-3">
+                            <div class="flex space-x-1">
+                                <div class="w-2 h-2 bg-iris-orange rounded-full animate-bounce"></div>
+                                <div class="w-2 h-2 bg-iris-orange rounded-full animate-bounce" style="animation-delay: 0.1s"></div>
+                                <div class="w-2 h-2 bg-iris-orange rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quick Actions (Contextual) -->
+                <div id="quickActions" class="px-4 pb-2">
+                    <div class="flex flex-wrap gap-2">
+                        <button class="quick-action bg-iris-blue/20 hover:bg-iris-blue/30 border border-iris-blue/50 text-iris-blue px-3 py-1 rounded-full text-xs transition-colors" data-message="Tengo problemas para cerrar ventas">
+                            <i class="fas fa-chart-line mr-1"></i> Ventas bajas
+                        </button>
+                        <button class="quick-action bg-iris-orange/20 hover:bg-iris-orange/30 border border-iris-orange/50 text-iris-orange px-3 py-1 rounded-full text-xs transition-colors" data-message="Me siento estresado y agotado">
+                            <i class="fas fa-battery-quarter mr-1"></i> Burnout
+                        </button>
+                        <button class="quick-action bg-iris-teal/20 hover:bg-iris-teal/30 border border-iris-teal/50 text-iris-teal px-3 py-1 rounded-full text-xs transition-colors" data-message="Tengo conflictos con mi equipo">
+                            <i class="fas fa-users mr-1"></i> Conflictos
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Chat Input -->
+                <div class="p-4 border-t border-gray-700">
+                    <div class="flex items-end space-x-3">
+                        <div class="flex-1">
+                            <div class="relative">
+                                <textarea id="chatInput" rows="1" 
+                                        class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:ring-2 focus:ring-iris-blue focus:border-transparent resize-none"
+                                        placeholder="Escribe tu mensaje..."
+                                        style="min-height: 44px; max-height: 120px;"></textarea>
+                                <button id="voiceDictationChat" class="absolute bottom-2 right-12 p-2 bg-iris-teal hover:bg-teal-600 rounded transition-colors" title="Dictar con voz">
+                                    <i class="fas fa-microphone text-white text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <button id="sendMessage" class="bg-gradient-to-r from-iris-blue to-iris-orange hover:from-blue-600 hover:to-orange-600 p-3 rounded-lg transition-all duration-200 transform hover:scale-105" title="Enviar mensaje">
+                            <i class="fas fa-paper-plane text-white"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Optional: Metrics Toggle -->
+                    <div class="mt-3">
+                        <button id="toggleMetrics" class="text-xs text-gray-400 hover:text-gray-300 transition-colors">
+                            <i class="fas fa-chart-bar mr-1"></i> Agregar métricas de rendimiento
+                        </button>
+                        <div id="metricsPanel" class="hidden mt-3 p-3 bg-gray-700/50 rounded-lg">
+                            <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+                                <div>
+                                    <label class="text-xs text-gray-400">AHT</label>
+                                    <input type="number" id="metricAHTChat" step="0.1" class="w-full px-2 py-1 bg-gray-600 border border-gray-500 rounded text-white text-sm">
+                                </div>
+                                <div>
+                                    <label class="text-xs text-gray-400">CSAT</label>
+                                    <input type="number" id="metricCSATChat" min="0" max="100" class="w-full px-2 py-1 bg-gray-600 border border-gray-500 rounded text-white text-sm">
+                                </div>
+                                <div>
+                                    <label class="text-xs text-gray-400">FCR</label>
+                                    <input type="number" id="metricFCRChat" min="0" max="100" class="w-full px-2 py-1 bg-gray-600 border border-gray-500 rounded text-white text-sm">
+                                </div>
+                                <div>
+                                    <label class="text-xs text-gray-400">Cierre</label>
+                                    <input type="number" id="metricTasaCierreChat" min="0" max="100" class="w-full px-2 py-1 bg-gray-600 border border-gray-500 rounded text-white text-sm">
+                                </div>
+                                <div>
+                                    <label class="text-xs text-gray-400">QA</label>
+                                    <input type="number" id="metricQAChat" min="0" max="100" class="w-full px-2 py-1 bg-gray-600 border border-gray-500 rounded text-white text-sm">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Actions (Export, etc.) -->
+            <div id="chatActions" class="hidden flex justify-center gap-4 mt-6">
+                <button id="exportChatMd" class="bg-iris-orange hover:bg-orange-600 text-white px-4 py-2 rounded-lg transition-colors">
+                    <i class="fas fa-download mr-2"></i>Exportar Conversación
+                </button>
+                <button id="speakLastResponse" class="bg-iris-blue hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition-colors">
+                    <i class="fas fa-volume-up mr-2"></i>Leer Última Respuesta
+                </button>
+            </div>
+            
+            <!-- Risk Alert (Global) -->
+            <div id="riskAlert" class="hidden bg-red-500/20 border border-red-500/50 rounded-lg p-4 mt-6">
+                <div class="flex items-center">
+                    <i class="fas fa-exclamation-triangle text-red-400 mr-3"></i>
+                    <div>
+                        <h4 class="font-semibold text-red-400">Situación de Riesgo Alto Detectada</h4>
+                        <p class="text-red-300 text-sm mt-1">Se recomienda escalamiento inmediato y documentación adecuada. Considera buscar apoyo profesional adicional.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
